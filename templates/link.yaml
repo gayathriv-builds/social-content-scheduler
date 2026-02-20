@@ -1,0 +1,23 @@
+# Template: Link Post
+# Use for: Sharing blog posts, articles, landing pages
+# NOTE: Native content (no external links) gets more reach on most platforms.
+#       Use link posts sparingly — prefer text/image posts with link in comments.
+# Specs:
+#   - LinkedIn: Link preview auto-generated
+#   - Twitter: Link card auto-generated
+#   - Facebook: Link preview auto-generated
+# Place in: queue/{platform}/{account}/{YYYY-MM-DD_description}/post.yaml
+
+meta:
+  title: "Post title for internal reference"
+  creator: "founder-1"
+  target_date: "2026-02-17"
+  notes: "Consider putting link in first comment instead for better reach"
+
+content:
+  type: link
+  text: |
+    Context about why this link matters.
+
+    Key takeaway from the article/page.
+  link_url: "https://example.com/blog/your-article"

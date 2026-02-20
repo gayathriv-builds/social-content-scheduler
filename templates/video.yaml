@@ -1,0 +1,26 @@
+# Template: Video Post
+# Use for: LinkedIn video, Twitter video, Instagram Reels, TikTok, YouTube Shorts
+# Video specs: MP4, H.264 codec
+#   - LinkedIn: 1920x1080 (16:9), max 10 min
+#   - Twitter: 1920x1080, max 2m20s
+#   - Instagram Reels: 1080x1920 (9:16), max 90s
+#   - TikTok: 1080x1920 (9:16), max 10 min
+#   - YouTube Shorts: 1080x1920 (9:16), max 60s
+# Place in: queue/{platform}/{account}/{YYYY-MM-DD_description}/post.yaml
+
+meta:
+  title: "Post title for internal reference"
+  creator: "founder-1"
+  target_date: "2026-02-17"
+  notes: ""
+
+content:
+  type: video
+  text: |
+    Your video caption goes here.
+
+    Describe what the video covers.
+    Include a CTA.
+  media:
+    - file: video.mp4
+      alt_text: "Brief description of the video content"

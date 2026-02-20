@@ -1,0 +1,27 @@
+# Template: Poll Post
+# Use for: LinkedIn polls, Twitter polls
+# Specs:
+#   - LinkedIn: 2-4 options, 1-2 week duration
+#   - Twitter: 2-4 options, 5 min to 7 days duration
+# Polls dominate for impressions — every vote amplifies reach.
+# Place in: queue/{platform}/{account}/{YYYY-MM-DD_description}/post.yaml
+
+meta:
+  title: "Post title for internal reference"
+  creator: "founder-1"
+  target_date: "2026-02-17"
+  notes: ""
+
+content:
+  type: poll
+  text: |
+    Your poll question context goes here.
+
+    What do you think? Vote below
+  poll:
+    options:
+      - "Option A"
+      - "Option B"
+      - "Option C"
+      - "Option D"
+    duration_days: 3

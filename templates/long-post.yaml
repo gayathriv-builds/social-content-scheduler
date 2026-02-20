@@ -1,0 +1,21 @@
+# Template: Twitter/X Long-Form Post
+# Use for: Long-form single posts on Twitter/X (requires X Premium)
+# Specs: Up to 25,000 characters in one post (not a thread — one single post)
+# Place in: queue/twitter/{account}/{YYYY-MM-DD_description}/post.yaml
+
+meta:
+  title: "Long post title for internal reference"
+  creator: "founder-1"
+  target_date: "2026-02-17"
+  notes: ""
+
+content:
+  type: long_post
+  text: |
+    Your long-form post goes here.
+
+    You can write up to 25,000 characters. This posts as a single
+    tweet — not a thread. Readers see the first ~280 chars with
+    a "Show more" button.
+
+    Use this for essays, deep dives, or detailed analysis.

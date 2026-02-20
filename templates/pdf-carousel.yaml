@@ -1,0 +1,24 @@
+# Template: PDF Document Carousel (LinkedIn Only)
+# Use for: LinkedIn document/carousel posts — swipeable PDF slides
+# This is LinkedIn's HIGHEST engagement format (45.85% engagement rate)
+# Specs: PDF format, up to 300 pages, recommended 1080x1350 or 1920x1080
+# Max file size: 100MB
+# Place in: queue/linkedin/{account}/{YYYY-MM-DD_description}/post.yaml
+
+meta:
+  title: "Post title for internal reference"
+  creator: "founder-1"
+  target_date: "2026-02-17"
+  notes: "PDF carousels get highest engagement on LinkedIn"
+
+content:
+  type: pdf
+  text: |
+    Your carousel text goes here.
+
+    Swipe through for [topic].
+
+    Drop a comment if [question]?
+  media:
+    - file: slides.pdf
+      alt_text: "Description of the carousel content"

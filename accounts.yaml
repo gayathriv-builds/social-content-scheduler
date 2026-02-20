@@ -1,0 +1,33 @@
+# Publer Account Registry — Folder-Based Mapping
+# The folder path (queue/{platform}/{account}/) maps directly to a Publer account ID.
+#
+# HOW TO UPDATE:
+# 1. Connect accounts in Publer dashboard (Settings → Social Accounts)
+# 2. Run: social accounts
+# 3. Copy the "ID" values into the matching slots below.
+
+workspace_id: "YOUR_PUBLER_WORKSPACE_ID"
+
+folders:
+  linkedin:
+    company: "CONNECT_IN_PUBLER"         # Company LinkedIn Page
+    founder-1: "CONNECT_IN_PUBLER"       # Founder 1
+    founder-2: "CONNECT_IN_PUBLER"       # Founder 2
+    member-1: "CONNECT_IN_PUBLER"        # Team Member 1
+    member-2: "CONNECT_IN_PUBLER"        # Team Member 2
+
+  twitter:
+    company: "CONNECT_IN_PUBLER"         # Company Twitter/X
+    founder-1: "CONNECT_IN_PUBLER"       # Founder 1
+
+  instagram:
+    company: "CONNECT_IN_PUBLER"         # Company Instagram
+
+  facebook:
+    company: "CONNECT_IN_PUBLER"         # Company Facebook
+
+  youtube:
+    company: "CONNECT_IN_PUBLER"         # Company YouTube
+
+  tiktok:
+    company: "CONNECT_IN_PUBLER"         # Company TikTok

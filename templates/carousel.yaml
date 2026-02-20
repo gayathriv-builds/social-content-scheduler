@@ -1,0 +1,35 @@
+# Template: Carousel Post (Multi-Image)
+# Use for: Instagram carousels (2-10 images), LinkedIn multi-image, Facebook albums
+# Image specs: All images should be the same dimensions
+#   - Instagram: 1080x1350 (4:5) — 2 to 10 images
+#   - LinkedIn: 1200x1200 or 1200x628
+#   - Facebook: 1080x1080
+# Name files with numbers to preserve order: slide-01.png, slide-02.png, etc.
+# Place in: queue/{platform}/{account}/{YYYY-MM-DD_description}/post.yaml
+#
+# NOTE: For LinkedIn, use type "photo" with multiple media items.
+#       For Instagram, use type "carousel".
+
+meta:
+  title: "Post title for internal reference"
+  creator: "founder-1"
+  target_date: "2026-02-17"
+  notes: ""
+
+content:
+  type: carousel
+  text: |
+    Swipe through to learn about [topic] →
+
+    Your caption here.
+  media:
+    - file: slide-01.png
+      alt_text: "Slide 1 description"
+    - file: slide-02.png
+      alt_text: "Slide 2 description"
+    - file: slide-03.png
+      alt_text: "Slide 3 description"
+    - file: slide-04.png
+      alt_text: "Slide 4 description"
+    - file: slide-05.png
+      alt_text: "Slide 5 description"

@@ -1,0 +1,20 @@
+# Template: Photo Post (Single Image)
+# Use for: LinkedIn image posts, Twitter image posts, Instagram feed posts
+# Image specs: LinkedIn 1200x1200, Twitter 1600x900, Instagram 1080x1350 (4:5)
+# Place in: queue/{platform}/{account}/{YYYY-MM-DD_description}/post.yaml
+
+meta:
+  title: "Post title for internal reference"
+  creator: "founder-1"
+  target_date: "2026-02-17"
+  notes: ""
+
+content:
+  type: photo
+  text: |
+    Your post text goes here.
+
+    Describe what's in the image to add context.
+  media:
+    - file: image.png
+      alt_text: "Describe the image for accessibility"

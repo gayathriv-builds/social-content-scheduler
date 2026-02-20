@@ -1,0 +1,19 @@
+# Template: Text-Only Post
+# Use for: LinkedIn thought leadership, Twitter hot takes, text updates
+# Place in: queue/{platform}/{account}/{YYYY-MM-DD_description}/post.yaml
+
+meta:
+  title: "Post title for internal reference"
+  creator: "founder-1"
+  target_date: "2026-02-17"
+  notes: ""
+
+content:
+  type: status
+  text: |
+    Your post text goes here.
+
+    Use line breaks for readability.
+    LinkedIn loves short paragraphs.
+
+    End with a question or CTA to drive engagement.

@@ -1,0 +1,32 @@
+# Template: Twitter/X Thread
+# Use for: Multi-tweet threads on Twitter/X
+# Specs: Max 25 tweets per thread, 280 chars per tweet
+# Separate each tweet with --- on its own line
+# NOTE: Threads are created manually in Publer UI (not via API).
+#       The script validates your thread and flags it for the social media manager.
+# Place in: queue/twitter/{account}/{YYYY-MM-DD_description}/post.yaml
+
+meta:
+  title: "Thread title for internal reference"
+  creator: "founder-1"
+  target_date: "2026-02-17"
+  notes: ""
+
+content:
+  type: thread
+  text: |
+    Tweet 1: Your hook goes here. This is what makes people click "Show thread."
+
+    ---
+
+    Tweet 2: Expand on the hook. Add context or a surprising fact.
+
+    ---
+
+    Tweet 3: Go deeper. Share data, a story, or a specific example.
+
+    ---
+
+    Tweet 4: The takeaway or call to action.
+
+    What do you think? Reply below.

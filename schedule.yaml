@@ -1,0 +1,103 @@
+# Posting Schedule Configuration
+# All times in US Eastern (America/New_York).
+# Based on 2025-2026 engagement data from Sprout Social, Buffer, Hootsuite.
+#
+# The script picks the next available slot for each platform on the target date.
+# Use the "overrides" section to pin specific posts to exact times.
+
+timezone: "America/New_York"
+
+# ── Default Posting Windows ────────────────────────────────
+# Best times per platform, based on millions of analyzed posts.
+# The script assigns posts to the next available slot.
+
+defaults:
+  linkedin:
+    # Peak: Tue-Thu, 10am-12pm EST
+    # Carousels/PDFs get highest engagement (45.85% rate)
+    # Personal profiles get 561% more reach than company pages
+    slots:
+      monday:    ["09:00"]
+      tuesday:   ["08:00", "10:00", "12:00"]
+      wednesday: ["08:00", "10:00", "12:00"]
+      thursday:  ["08:00", "10:00", "12:00"]
+      friday:    ["09:00"]
+    min_gap_hours: 4
+    frequency_guide: "1x/day company, 3-5x/week founders, 2-3x/week SDRs"
+
+  twitter:
+    # Peak: Tue-Fri, 10am-3pm EST
+    # Text-only posts outperform media on X
+    # Tweets get most engagement in the first hour
+    slots:
+      monday:    ["10:00"]
+      tuesday:   ["10:00", "13:00"]
+      wednesday: ["10:00", "13:00"]
+      thursday:  ["10:00", "13:00", "16:00"]
+      friday:    ["10:00", "14:00"]
+    min_gap_hours: 2
+    frequency_guide: "1-3x/day"
+
+  instagram:
+    # Peak: Tue-Thu, 11am-5pm EST
+    # Carousels > Reels > Single image (278% more engagement)
+    # Instagram now limits to 3-5 hashtags
+    slots:
+      monday:    ["11:00"]
+      tuesday:   ["11:00", "14:00"]
+      wednesday: ["11:00", "14:00", "17:00"]
+      thursday:  ["11:00", "14:00"]
+      friday:    ["11:00"]
+    min_gap_hours: 3
+    frequency_guide: "3-5x/week"
+
+  facebook:
+    # Peak: Tue-Thu, 9am-3pm EST
+    # Short video + carousels perform best
+    # Native content (no external links) gets priority
+    slots:
+      monday:    ["09:00"]
+      tuesday:   ["09:00", "12:00"]
+      wednesday: ["09:00", "12:00", "15:00"]
+      thursday:  ["09:00", "12:00"]
+      friday:    ["09:00"]
+    min_gap_hours: 3
+    frequency_guide: "3-5x/week"
+
+  tiktok:
+    # Peak: Mon-Thu evenings, 5-9pm EST
+    # Short video (9:16), 6-20 seconds most effective
+    # Casual, trend-aware tone
+    slots:
+      monday:    ["17:00", "19:00"]
+      tuesday:   ["17:00", "19:00"]
+      wednesday: ["17:00", "19:00"]
+      thursday:  ["17:00", "19:00"]
+      friday:    ["18:00", "20:00"]
+    min_gap_hours: 3
+    frequency_guide: "3-5x/week"
+
+  youtube:
+    # Peak: Tue-Fri, 12-3pm EST
+    # Shorts: weekdays 2-4pm EST
+    # Upload 1-3x/week
+    slots:
+      tuesday:   ["14:00"]
+      wednesday: ["14:00"]
+      thursday:  ["14:00"]
+      friday:    ["14:00"]
+    min_gap_hours: 24
+    frequency_guide: "1-3x/week"
+
+# ── Manual Overrides ───────────────────────────────────────
+# Pin specific posts to exact times. Folder name → account → ISO timestamp.
+# These override the default slot assignment above.
+#
+# Example:
+# overrides:
+#   "2026-02-17_product-launch":
+#     linkedin/company:  "2026-02-17T10:00:00-05:00"
+#     twitter/company:   "2026-02-17T10:05:00-05:00"
+#     linkedin/founder-1:      "2026-02-17T10:30:00-05:00"
+
+overrides: {}

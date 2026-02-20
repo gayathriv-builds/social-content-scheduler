@@ -1,0 +1,197 @@
+#!/bin/bash
+# Social Content Scheduler CLI
+# Run from anywhere — always operates on the repo directory
+
+REPO="$(cd "$(dirname "$(readlink -f "$0" 2>/dev/null || echo "$0")")" && pwd)"
+SCRIPT="$REPO/scripts/schedule.py"
+CHECK_LIVE_SCRIPT="$REPO/scripts/check_live.py"
+NOTIFY_QUEUE_SCRIPT="$REPO/scripts/notify_queue.py"
+PROCESS_BATCH_SCRIPT="$REPO/scripts/process_batch.py"
+INCOMING_ALERT_SCRIPT="$REPO/scripts/incoming_alert.py"
+CLEAR_SCRIPT="$REPO/scripts/clear_scheduled.py"
+UPDATE_SCHEDULE_SCRIPT="$REPO/scripts/update_schedule.py"
+COLLECT_METRICS_SCRIPT="$REPO/scripts/collect_metrics.py"
+REPORT_SCRIPT="$REPO/scripts/report.py"
+
+# Load environment variables from .env file if not set
+if [ -f "$REPO/.env" ]; then
+  export $(grep -v '^#' "$REPO/.env" | xargs)
+fi
+
+case "$1" in
+  pull)
+    echo "Pulling latest content from GitHub..."
+    git -C "$REPO" pull
+    echo ""
+    echo "Checking for new batches in incoming/..."
+    python3 "$INCOMING_ALERT_SCRIPT"
+    ;;
+
+  validate)
+    echo "Validating all posts in queue..."
+    python3 "$SCRIPT" --validate
+    ;;
+
+  preview)
+    echo "Previewing schedule (no API calls)..."
+    python3 "$SCRIPT" --dry-run
+    ;;
+
+  schedule)
+    if [ -n "$2" ]; then
+      echo "Scheduling post: $2"
+      python3 "$SCRIPT" --post "$2"
+    else
+      echo "Scheduling ALL posts in queue..."
+      python3 "$SCRIPT"
+    fi
+    ;;
+
+  push)
+    echo "Pushing changes to GitHub..."
+    git -C "$REPO" add -A
+    git -C "$REPO" commit -m "Scheduled posts $(date +%Y-%m-%d)"
+    git -C "$REPO" push
+    ;;
+
+  status)
+    echo ""
+    echo "── Queue (waiting to schedule) ──"
+    found=0
+    for platform in linkedin twitter instagram facebook youtube tiktok; do
+      platform_dir="$REPO/queue/$platform"
+      [ -d "$platform_dir" ] || continue
+      for account_dir in "$platform_dir"/*/; do
+        [ -d "$account_dir" ] || continue
+        account=$(basename "$account_dir")
+        posts=$(ls -1d "$account_dir"*/ 2>/dev/null | grep -v .gitkeep | wc -l | tr -d ' ')
+        if [ "$posts" -gt 0 ]; then
+          found=1
+          echo "  $platform/$account:"
+          for post in "$account_dir"*/; do
+            [ -d "$post" ] || continue
+            echo "    - $(basename "$post")"
+          done
+        fi
+      done
+    done
+    [ "$found" -eq 0 ] && echo "  (empty)"
+    echo ""
+    echo "── Scheduled (done) ──"
+    found=0
+    for platform in linkedin twitter instagram facebook youtube tiktok; do
+      platform_dir="$REPO/scheduled/$platform"
+      [ -d "$platform_dir" ] || continue
+      for account_dir in "$platform_dir"/*/; do
+        [ -d "$account_dir" ] || continue
+        account=$(basename "$account_dir")
+        posts=$(ls -1d "$account_dir"*/ 2>/dev/null | grep -v .gitkeep | wc -l | tr -d ' ')
+        if [ "$posts" -gt 0 ]; then
+          found=1
+          echo "  $platform/$account:"
+          for post in "$account_dir"*/; do
+            [ -d "$post" ] || continue
+            echo "    - $(basename "$post")"
+          done
+        fi
+      done
+    done
+    [ "$found" -eq 0 ] && echo "  (empty)"
+    echo ""
+    ;;
+
+  accounts)
+    echo "Fetching connected Publer accounts..."
+    curl -s "https://app.publer.com/api/v1/accounts" \
+      -H "Authorization: Bearer-API $PUBLER_API_KEY" \
+      -H "Publer-Workspace-ID: $PUBLER_WORKSPACE_ID" | python3 -c "
+import json, sys
+data = json.load(sys.stdin)
+accounts = data if isinstance(data, list) else [data]
+print(f'  Found {len(accounts)} connected account(s):')
+print()
+for a in accounts:
+    print(f'  {a[\"name\"]:25} | {a[\"provider\"]:12} | ID: {a[\"id\"]}')
+"
+    ;;
+
+  check-live)
+    echo "Checking for published posts..."
+    python3 "$CHECK_LIVE_SCRIPT"
+    ;;
+
+  notify-queue)
+    echo "Notifying about posts in queue..."
+    python3 "$NOTIFY_QUEUE_SCRIPT"
+    ;;
+
+  process)
+    if [ -z "$2" ]; then
+      echo "Usage: social process <incoming-folder>"
+      echo "Example: social process incoming/march-batch-2026"
+      exit 1
+    fi
+    echo "Processing batch submission..."
+    python3 "$PROCESS_BATCH_SCRIPT" "$2"
+    ;;
+
+  incoming-alert)
+    echo "Checking for new batches in incoming/..."
+    python3 "$INCOMING_ALERT_SCRIPT"
+    ;;
+
+  update-schedule)
+    echo "Fetching best posting times from Publer analytics..."
+    python3 "$UPDATE_SCHEDULE_SCRIPT" "${@:2}"
+    ;;
+
+  collect-metrics)
+    echo "Collecting engagement metrics from Publer..."
+    python3 "$COLLECT_METRICS_SCRIPT" "${@:2}"
+    ;;
+
+  report)
+    echo "Generating weekly performance report..."
+    python3 "$REPORT_SCRIPT" "${@:2}"
+    ;;
+
+  clear)
+    if [ -z "$2" ]; then
+      echo "Usage: social clear <platform/account> [--from YYYY-MM-DD] [--to YYYY-MM-DD] [--dry-run]"
+      echo "Example: social clear linkedin/company --from 2026-03-01 --to 2026-03-31"
+      exit 1
+    fi
+    echo "Clearing scheduled posts from Publer..."
+    python3 "$CLEAR_SCRIPT" "${@:2}"
+    ;;
+
+  *)
+    echo ""
+    echo "  Social Content Scheduler"
+    echo "  ========================"
+    echo ""
+    echo "  DAILY WORKFLOW:"
+    echo ""
+    echo "    Step 1:  social pull          Pull latest content from GitHub"
+    echo "    Step 2:  social status        See what's in queue"
+    echo "    Step 3:  social validate      Check posts are formatted correctly"
+    echo "    Step 4:  social preview       Preview what will be scheduled"
+    echo "    Step 5:  social schedule      Schedule all posts (for real)"
+    echo "    Step 6:  social push          Push changes back to GitHub"
+    echo ""
+    echo "  OTHER COMMANDS:"
+    echo ""
+    echo "    social incoming-alert                     Check incoming/ folder and alert to #social-ops"
+    echo "    social process <folder>                   Process batch submission from incoming/ folder"
+    echo "    social schedule <path>                    Schedule one post (e.g. linkedin/company/2026-02-17_launch)"
+    echo "    social update-schedule                    Refresh schedule.yaml with best times from Publer analytics"
+    echo "    social collect-metrics                    Collect 24h and 7d engagement snapshots for published posts"
+    echo "    social report                             Generate weekly performance report (Slack + console)"
+    echo "    social clear <platform/account>           Cancel scheduled posts from Publer (use --from/--to for date range)"
+    echo "    social notify-queue                       Send detailed alert about posts in queue to #social-ops"
+    echo "    social check-live                         Check for published posts and share to #marketing-feed"
+    echo "    social accounts                           List connected Publer accounts"
+    echo "    social status                             Show queue and scheduled posts"
+    echo ""
+    ;;
+esac
